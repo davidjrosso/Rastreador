@@ -31,8 +31,6 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Accion.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/sys_config.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/vendor/autoload.php");
 
-use Dompdf\Dompdf;
-
 class ReporteGraficoController 
 {
 
