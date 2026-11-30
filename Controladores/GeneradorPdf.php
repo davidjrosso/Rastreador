@@ -1,8 +1,6 @@
 <?php
 //session_start();
 require_once($_SERVER['DOCUMENT_ROOT'] . "/vendor/autoload.php");
-require_once '../dompdf/autoload.inc.php';
-use Dompdf\Dompdf;
 
 $from_reporte_listado = (preg_match("~view_vermovlistados~", $_SERVER["HTTP_REFERER"])) ? true : false;
 $from_reporte_grafico = (preg_match("~view_rep_general_new~", $_SERVER["HTTP_REFERER"])) ? true : false;
@@ -610,13 +608,6 @@ try {
                     $table .= "</body>
                             </html>";
     }
-    /*
-    $dompdf = new Dompdf();
-    $dompdf->loadHtml(mb_convert_encoding($table, 'HTML-ENTITIES', 'UTF-8'));
-    $dompdf->setPaper('legal', 'landscape');
-    $dompdf->render();
-    $output = $dompdf->output();
-    */
 
 
     $mpdf = new \Mpdf\Mpdf([

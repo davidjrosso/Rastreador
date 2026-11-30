@@ -28,8 +28,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/Modelo/Calle.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Motivo.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Categoria.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/sys_config.php");
-require_once($_SERVER["DOCUMENT_ROOT"] . "/dompdf/autoload.inc.php");
-
 header("Content-Type: text/html;charset=utf-8");
 
 
