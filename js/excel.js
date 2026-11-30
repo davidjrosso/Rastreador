@@ -1033,7 +1033,7 @@ export class Excel {
 
         let listaMotivos = codigosMotivos.filter(function (e) {
             const regex = /[aA-zZ][0-9][0-9]\.[0-9X]/;
-            return  !regex.test(e.codigo) && e.color && e.ID_Forma;
+            return  !regex.test(e.codigo) && e.color && e.forma;
         });
 
         let categorias = new Map();

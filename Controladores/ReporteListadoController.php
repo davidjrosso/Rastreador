@@ -681,8 +681,6 @@ class ReporteListadoController
                                     </html>";
             }
 
-
-
             $mpdf = new \Mpdf\Mpdf([
                 'mode' => 'utf-8',
                 'format' => 'A4-L', // 'A4-L' es para A4 apaisado (Landscape)

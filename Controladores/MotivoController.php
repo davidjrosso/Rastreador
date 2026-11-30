@@ -655,13 +655,13 @@ class MotivoController
                 $row["cod_categoria"] = $motivo->get_cod_categoria();
                 $row["categoria"] = null;
                 $row["color"] = null;
-                $row["ID_Forma"] = null;
+                $row["forma"] = null;
                 if ($categoria) $row["categoria"] = $categoria->getCategoria();
                 if ($categoria) $row["color"] = $categoria->getColor();
                 if ($categoria) $row["forma"] = $categoria->getForma()->get_forma_categoria();
                 $motivos_detalles[] = $row;
             }
-    
+
             $res["motivos"] = $motivos_detalles;
             $res["estado"] = true;
             $con->CloseConexion();
