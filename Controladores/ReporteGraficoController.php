@@ -29,7 +29,6 @@ require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/CategoriaRol.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Account.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Accion.php");
 require_once($_SERVER["DOCUMENT_ROOT"] . "/sys_config.php");
-require_once($_SERVER["DOCUMENT_ROOT"] . "/dompdf/autoload.inc.php");
 require_once($_SERVER['DOCUMENT_ROOT'] . "/vendor/autoload.php");
 
 use Dompdf\Dompdf;
