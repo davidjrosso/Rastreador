@@ -173,17 +173,34 @@ let editorMedicina = ClassicEditor.create({
       });
 
       let delt = $("#observacion-general").val();
-      /*
-      const converter = new QuillDeltaToHtmlConverter(JSON.parse(delt), {});
-      v.setData(converter.convert());
-      */
-      
+
       if (delt) v.setData(delt);
 
       v.model.document.on("change:data", function (e) {
 
-        //const delta = quill.clipboard.convert({ html: v.getData()});
-        //$("#Observaciones").prop("value", JSON.stringify(delta));
+          const differ = v.model.document.differ;
+          for ( const entry of differ.getChanges() ) {
+            if ( entry.type === 'attribute' && entry.attributeKey === 'src') {
+                const src = entry.attributeNewValue;
+                if ($('#ModalImagen img').length == 0 && src) {
+
+                    const img = document.createElement( 'img' );
+                    img.src = src;
+                    img.id = "imagen-clone";
+                    $("#body-imagen").append(img);
+
+                    $("#imagen-clone").css("width", "100%");
+                    $("#imagen-clone").attr("width", null);
+                    $("#imagen-clone").attr("height", null);
+
+                    $("img").on("click", function (e) {
+                        $('#ModalImagen').modal('show');
+                        $('#movimiento-mod').css("display", "flex");
+                    });
+                }
+            }
+          }
+
         $("#observacion-general").prop("value", v.getData());
       });
 
@@ -276,6 +293,17 @@ let editorMedicina = ClassicEditor.create({
                 }
             });          
         });
+
+    /*
+    const imageUploadEditing = editor.plugins.get( 'ImageUploadEditing' );
+
+    
+    imageUploadEditing.on( 'uploadComplete', ( evt, { data, imageElement } ) => {
+            $('#ModalImagen').modal('show');
+            $('#movimiento-mod').css("display", "flex");
+    } );
+    */
+
 
     });
 
