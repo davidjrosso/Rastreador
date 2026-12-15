@@ -1,4 +1,4 @@
-<?php 
+<?php
 /*
  *
  * This file is part of Rastreador3.
@@ -220,21 +220,21 @@ $Con = new Conexion();
               $Fecha_Inicio = implode("-", array_reverse(explode("/", $_REQUEST["Fecha_Desde"])));
               $Fecha_Fin = implode("-", array_reverse(explode("/",$_REQUEST["Fecha_Hasta"])));
 
-              $Edad_Desde = ($_REQUEST["Edad_Desde"]) ?? null;
-              $Edad_Hasta = ($_REQUEST["Edad_Hasta"]) ?? null;
-              $Meses_Desde = ($_REQUEST["Meses_Desde"]) ?? null;
-              $Meses_Hasta = ($_REQUEST["Meses_Hasta"]) ?? null;
+              $Edad_Desde = $_REQUEST["Edad_Desde"] ?? null;
+              $Edad_Hasta = $_REQUEST["Edad_Hasta"] ?? null;
+              $Meses_Desde = $_REQUEST["Meses_Desde"] ?? null;
+              $Meses_Hasta = $_REQUEST["Meses_Hasta"] ?? null;
               $calle = (isset($_REQUEST["Calle"])) ? $_REQUEST["Calle"] : null;
               $nro = (isset($_REQUEST["NumeroDeCalle"])) ? $_REQUEST["NumeroDeCalle"] : null;
-              $Manzana = ($_REQUEST["Manzana"]) ?? null;
-              $Lote = ($_REQUEST["Lote"]) ?? null;
-              $Familia = ($_REQUEST["Familia"]) ?? null;
-              $Barrio = ($_REQUEST["ID_Barrio"]) ?? [0];
+              $Manzana = $_REQUEST["Manzana"] ?? null;
+              $Lote = $_REQUEST["Lote"] ?? null;
+              $Familia = $_REQUEST["Familia"] ?? null;
+              $Barrio = $_REQUEST["ID_Barrio"] ?? [0];
 
-              $Nro_Carpeta = ($_REQUEST["Nro_Carpeta"]) ?? null;
-              $Nro_Legajo = ($_REQUEST["Nro_Legajo"]) ?? null;
+              $Nro_Carpeta = $_REQUEST["Nro_Carpeta"] ?? null;
+              $Nro_Legajo = $_REQUEST["Nro_Legajo"] ?? null;
               
-              $ID_Motivo = ($_REQUEST["ID_Motivo"]) ?? 0;
+              $ID_Motivo = $_REQUEST["ID_Motivo"] ?? 0;
               $MotivosOpciones = [
                 "ID_Motivo" => $ID_Motivo
               ];
@@ -2434,6 +2434,28 @@ $Con = new Conexion();
   </div>
 </div>
 <!-- FIN TOAST PROGRESO IMPRESION -->
+
+<!-- Modal de Imagen-->
+<div class="modal fade bd-example-modal-lg" id="ModalImagen" tabindex="-1" role="dialog" 
+      aria-labelledby="Imagen" aria-hidden="true" style="z-index: 2000000; background: rgb(0 0 0 / 67%);">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document" style="min-width: 90%;">
+      <div class="modal-content">
+        <div class="modal-header" style="max-height: 20px;">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="padding: 4px;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div id="body-imagen" class="modal-body">
+
+        </div>
+        <div class="modal-footer" style="margin: auto;">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>			        
+        </div>
+      </div>
+  </div>
+</div>
+<!-- Modal de Imagen-->
+
  <script>
     window.filtroSeleccionados = <?php echo json_encode($filtros); ?>;
     window.objectJsonTabla = <?php echo (!empty($jsonTable)) ? json_encode($jsonTable) : "{}";?>;

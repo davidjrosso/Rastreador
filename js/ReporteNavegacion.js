@@ -6,12 +6,12 @@ $(function (e) {
     $("td[data-send-pers-list]").on("click", function (e) {
         sendToPersonaListado(
                              $(this).attr("data-send-pers-list"),
-                             Window.datos   
+                             window.datos   
                             );
     });
 
     $("button[data-send-to-rep-l]").on("click", function (e) {
-        sendToRepL(Window.datosRetorno);
+        sendToRepL(window.datosRetorno);
     });
 
     $("button[data-send-to-list]").on("click", function (e) {
@@ -19,11 +19,11 @@ $(function (e) {
     });
 
     $("#rep_grafico").on("click", function (e) {
-        sendToRepGrafico(Window.datos);
+        sendToRepGrafico(window.datos);
     });
 
     $("#grilla_tabla").on("click", function (e) {
-        sendToRepGrillaLista(Window.datos);
+        sendToRepGrillaLista(window.datos);
     });
 
     $("#btn-config-modal").on("click", function (e) {
