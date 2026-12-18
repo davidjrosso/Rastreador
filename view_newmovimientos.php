@@ -13,7 +13,6 @@ if(!isset($_SESSION["Usuario"])){
     exit();
 }
 
-
   $id_usuario = $_SESSION["Usuario"];
   $account = new Account(account_id: $id_usuario);
   $tipo_usuario = $account->get_id_tipo_usuario();
@@ -33,7 +32,7 @@ if(!isset($_SESSION["Usuario"])){
   $persona = null;
   if ($ID_Persona) $persona = new Persona(ID_Persona: $ID_Persona);
 
-  $observaciones_medicina = "Peso: <br> Talla: <br> PERC. IMC : <br> T.A. :<br> HTA :<br> DBT: <br> HBA1C GLICOSILADA : <br> TEST FINDRISK:";
+  $observaciones_medicina = "Peso: <br> Talla: <br> P.C. : <br> PERC. IMC : <br> T.A. :<br> HTA :<br> DBT: <br> HBA1C GLICOSILADA : <br> TEST FINDRISK:";
 ?>
 <!DOCTYPE html>
 <html>
@@ -918,6 +917,26 @@ if(!isset($_SESSION["Usuario"])){
         </div>
       </div>
       <!-- FIN MODAL SELECCION MOTIVO -->
+      <!-- Modal de Imagen-->
+      <div class="modal fade bd-example-modal-lg" id="ModalImagen" tabindex="-1" role="dialog" 
+           aria-labelledby="Imagen" aria-hidden="true" style="z-index: 2000000; background: rgb(0 0 0 / 67%);">
+          <div class="modal-dialog modal-dialog-centered modal-lg" role="document" style="min-width: 90%;">
+            <div class="modal-content">
+              <div class="modal-header" style="max-height: 20px;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="padding: 4px;">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div id="body-imagen" class="modal-body">
+
+              </div>
+              <div class="modal-footer" style="margin: auto;">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>			        
+              </div>
+            </div>
+        </div>
+      </div>
+      <!-- Modal de Imagen-->
       <!-- FIN SECCION DE MODALES -->
   </div>
 </div>

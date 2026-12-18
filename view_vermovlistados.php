@@ -764,13 +764,11 @@ $Con = new Conexion();
               if (!$movimiento_inicial) {
                 $Etiqueta_Fecha_Inicio = implode("-", array_reverse(explode("-",$Fecha_Inicio)));                
               } else {
-                //$Etiqueta_Fecha_Inicio = "<span style='font-size: 1.7rem'> &#8734; </span>";
                 $Etiqueta_Fecha_Inicio = "<span style='font-size: 1.3rem'> &#8734; </span>";
               }
               if (!$movimiento_fin) {
                 $Etiqueta_Fecha_Fin = implode("-", array_reverse(explode("-",$Fecha_Fin)));                
               } else {
-                //$Etiqueta_Fecha_Inicio = "<span style='font-size: 1.7rem'> &#8734; </span>";
                 $Etiqueta_Fecha_Fin = "<span style='font-size: 1.3rem'> &#8734; </span>";
               }
 
@@ -798,7 +796,6 @@ $Con = new Conexion();
       <div class="col-md-2"></div>
       <div class="col-md-7">
         <span> Filtros seleccionados </span>
-        <!-- <i class="fa fa-filter"></i> -->
         <?php
           foreach($filtros as $value){
             echo "<span class='etFiltros'>" . $value."</span> ";
@@ -835,10 +832,7 @@ $Con = new Conexion();
               $_SESSION["datosNav"]["NombrePersona"] = $filtrosSeleccionados["NombrePersona"];
 
               $Persona = new Persona($ID_Persona);
-              /*
-              $jsonTable = array();
-              $jsonTable["cant_resp"] = 0;
-              */
+
               $head_det_persona = [];
               $head_movimientos = [];
 
@@ -1053,7 +1047,6 @@ $Con = new Conexion();
 
               //////////////////////////////////////////////////////TABLAS MOVIMIENTOS DE LA PERSONA /////////////////////////////
 
-              //   $ConsultarMovimientos = "select M.id_movimiento, M.fecha, P.apellido, P.nombre, M.motivo_1, M.motivo_2, M.motivo_3, M.observaciones, R.responsable from movimiento M, responsable R, persona P where M.id_resp = R.id_resp and M.id_persona = P.id_persona and M.id_persona = $ID_Persona";
               $MensajeErrorMovimientos = "No se pudo consultar los movimientos de la persona";
 
               $TomarMovimientosPersona = mysqli_query($Con->Conexion, $ConsultarMovimientosPersona) or die($MensajeErrorMovimientos);
@@ -1068,8 +1061,6 @@ $Con = new Conexion();
                 echo "</div>";
                 echo "<div class = 'col'></div>";
               }
-
-              //array_multisort($regdomicilio, SORT_ASC, $tomarRetTodos);
 
               if ($ID_Config == 'table') {
                 $TableMov = "<table id='tabla-movimiento' class='table'>
@@ -1192,7 +1183,6 @@ $Con = new Conexion();
                 $header_movimientos_general[] = "Otras Observaciones";
                 $header_movimientos_general[] = "DNI";
                 $header_movimientos_general[] = "Fecha Nac";
-                //$header_movimientos_general[] = "Edad";
                 $header_movimientos_general[] = "Años";
                 $header_movimientos_general[] = "Meses";
                 $header_movimientos_general[] = "Obra Social";
@@ -1334,7 +1324,6 @@ $Con = new Conexion();
                                                        xCentroSalud: $CentroSalud,
                                                        xOtraInstitucion: $OtraInstitucion);   
 
-                    /////////////////////////////////////////////////////////////
                     $DNI = $RetTodos["documento"];
                     $Edad = $RetTodos["edad"];
                     $Meses = $RetTodos["meses"];
@@ -1361,7 +1350,6 @@ $Con = new Conexion();
                     }
                     $Barrio = $RetTodos["Barrio"];
                     $Localidad = $RetTodos["localidad"];
-                    /////////////////////////////////////////////////////////////
                     $json_row["height"] = (isset($json_row["height"])) ? $json_row["height"] : 0;
                     $carga = false;
                   }
@@ -1699,7 +1687,6 @@ $Con = new Conexion();
                                                      xOtraInstitucion: $OtraInstitucion
                                                     );   
 
-                  /////////////////////////////////////////////////////////////
                   $DNI = $RetTodos["documento"];
                   $Edad = $RetTodos["edad"];
                   $Meses = $RetTodos["meses"];
@@ -1726,7 +1713,7 @@ $Con = new Conexion();
                   }
                   $Barrio = $RetTodos["Barrio"];
                   $Localidad = $RetTodos["localidad"];
-                  /////////////////////////////////////////////////////////////
+
                   $json_row["height"] = (isset($json_row["height"])) ? $json_row["height"] : 0;
                   $carga = false;
                 }
@@ -1792,7 +1779,6 @@ $Con = new Conexion();
                                                    xOtraInstitucion: $OtraInstitucion
                                                   );
 
-                /////////////////////////////////////////////////////////////
                 $DNI = $RetMovimientos["documento"];
                 $Edad = $RetMovimientos["edad"];
                 $Meses = $RetMovimientos["meses"];
@@ -1819,7 +1805,6 @@ $Con = new Conexion();
                 }
                 $Barrio = $RetMovimientos["Barrio"];
                 $Localidad = $RetMovimientos["localidad"];
-                /////////////////////////////////////////////////////////////
 
                 if($ID_Config == 'grid'){
                   $TableMov = "<table class='table table-dark'>";
@@ -2105,7 +2090,6 @@ $Con = new Conexion();
         <div id="element-ct"></div>
       </div>
       <div class="modal-footer modal-footer-flex-center">
-        <!--<button id="bt-guardar" type="button" class="btn btn-primary" >Guardar</button>-->
         <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
         <button type="button" class="btn btn-secondary" onClick="setMvimient()" data-dismiss="modal">Cancelar</button>
       </div>
@@ -2419,7 +2403,6 @@ $Con = new Conexion();
         </button>
       </div>
       <div id="excel_rev" class="modal-body modal-excel" style="padding: 0rem;">
-        <!--<iframe src="/excel?ID=19" width="100%" height="100%"> </iframe>-->
       </div>
     </div>
   </div>
