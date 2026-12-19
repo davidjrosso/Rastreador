@@ -668,7 +668,7 @@ use function PHPUnit\Framework\isNull;
 			}
 			$direccion = (isset($dato["direccion_dep"]["direccion"])) ? $dato["direccion_dep"]["direccion"] : null;
 			if (empty($direccion)) {
-				$direccion =  (empty($dato["direccion"]["direccion"]))? $dato["direccion"]["direccion"] : $direccion;
+				$direccion =  (!empty($dato["direccion"]["direccion"]))? $dato["direccion"]["direccion"] : $direccion;
 			}
 
 			$nro_calle = nro_from_domicilio($direccion);
