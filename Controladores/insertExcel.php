@@ -664,6 +664,7 @@ use function PHPUnit\Framework\isNull;
 				$centro_salud = new CentroSalud(id_centro: $dato["centro_salud"], 
 												coneccion_base: $con);
 				$con->CloseConexion();
+				$con = null;
 				$id_barrio_centro = null;
 			}
 			$direccion = (isset($dato["direccion_dep"]["direccion"])) ? $dato["direccion_dep"]["direccion"] : null;
@@ -1358,9 +1359,9 @@ use function PHPUnit\Framework\isNull;
 					ob_flush();
 				}
 			}
+			$con->CloseConexion();
+			$con = null;
 		}
-		$con->CloseConexion();
-		$con = null;
 		$cant_request = count($request);
 		$count = 0;
 		$num_send = 0;
@@ -1587,9 +1588,7 @@ use function PHPUnit\Framework\isNull;
 		echo json_encode($json_body);
 		ob_end_flush();
 	} catch(Exception $e) {
-		if ($con) {
-			$con->CloseConexion();
-		}
+		if ($con) $con->CloseConexion();
 		ob_end_flush();
 		echo "Error Message: " . $e;
 	}
