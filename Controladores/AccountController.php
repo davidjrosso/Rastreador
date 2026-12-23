@@ -179,11 +179,7 @@ class AccountController
                 );
 
                 if ($ID_Usuario == $account_id) {
-                    $has8characters = (mb_strlen($userpass) == 8);
-                    $hasAlpha = preg_match('~[a-zA-Z]+~', $userpass);
-                    $hasNum = preg_match('~[0-9]+~', $userpass);
-                    $hasNonAlphaNum = preg_match('~[\!\@#$%\?&\*\(\)_\-\+=]+~', $userpass);
-                    if (!($has8characters && $hasAlpha && $hasNum && !$hasNonAlphaNum)) {
+                    if (!$this->chequeo_password($userpass)) {
                         $mensaje = "La contraseña debe contener 8 caracteres, alfabeticos y numericos";
                         header("Location: ../view_modusuario.php?account_id={$account_id}&MensajeError="  . $mensaje);
                         exit();
@@ -249,12 +245,7 @@ class AccountController
         $ID_TipoUsuario = $_REQUEST["ID_TipoUsuario"];
 
         try {
-            $has8characters = (mb_strlen($userpass) >= 8);
-            $hasAlpha = preg_match('~[a-zA-Z]+~', $userpass);
-            $hasNum = preg_match('~[0-9]+~', $userpass);
-            $hasNonAlphaNum = preg_match('~[\!\@#$%\?&\*\(\)_\-\+=]+~', $userpass);
-
-            if (!($has8characters && $hasAlpha && $hasNum && !$hasNonAlphaNum)) {
+            if (!$this->chequeo_password($userpass)) {
                 $mensaje = "La contraseña debe contener 8 caracteres, alfabeticos y numericos";
                 header('Location: ../view_newusuarios.php?MensajeError=' . $mensaje);
             }
@@ -283,4 +274,14 @@ class AccountController
         }
     }
 
+
+    private function chequeo_password($userpass)
+    {
+        $has8characters = (mb_strlen($userpass) >= 8);
+        $hasAlpha = preg_match('~[a-zA-Z]+~', $userpass);
+        $hasNum = preg_match('~[0-9]+~', $userpass);
+        $hasNonAlphaNum = preg_match('~[\!\@#$%\?&\*\(\)_\-\+=]+~', $userpass);
+        $check = $has8characters && $hasAlpha && $hasNum && !$hasNonAlphaNum;
+        return $check;
     }
+}
