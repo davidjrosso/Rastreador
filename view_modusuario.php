@@ -31,22 +31,21 @@ if(!isset($_SESSION["Usuario"])) {
 
 $id_usuario = $_SESSION["Usuario"];
 $account = new Account(account_id: $id_usuario);
-$tipo_usuario = $account->get_id_tipo_usuario();
+$id_tipo_usuario = $account->get_id_tipo_usuario();
 
 $Element = new Elements();
 
-$AccountID = $_REQUEST["account_id"];
-
-$lastname = ucfirst($account->get_last_name());
-$firstname = ucwords($account->get_first_name());
-$initials = strtoupper($account->get_initials());
-$username = $account->get_user_name();
-$userpass = $account->get_password();
-$email = $account->get_email();
-$id_centro_salud = $account->get_centro_salud();
+$account_id = $_REQUEST["account_id"];
+$account_mod = new Account(account_id: $account_id);
+$lastname = ucfirst($account_mod->get_last_name());
+$firstname = ucwords($account_mod->get_first_name());
+$initials = strtoupper($account_mod->get_initials());
+$username = $account_mod->get_user_name();
+$userpass = $account_mod->get_password();
+$email = $account_mod->get_email();
+$id_centro_salud = $account_mod->get_centro_salud();
 $centro_salud = $id_centro_salud ?? null;
 
-$Con->CloseConexion();
 ?>
 <!DOCTYPE html>
 <html>
@@ -83,7 +82,7 @@ $Con->CloseConexion();
 <body>
 <div class = "row margin-right-cero">
 <?php
-  echo $Element->menuDeNavegacion($tipo_usuario, $ID_Usuario, $Element::PAGINA_USUARIO);
+  echo $Element->menuDeNavegacion($id_tipo_usuario, $id_usuario, $Element::PAGINA_USUARIO);
   ?>
   <div class = "col-md-9 inicio-md-2">
     <div class="row">
@@ -98,7 +97,7 @@ $Con->CloseConexion();
       <div class = "col-10">
           <!-- Carga -->
           <p class = "Titulos">Modificar Usuario</p>
-          <form method = "post" onKeydown="return event.key != 'Enter';" action = "Controladores/ModificarUsuario.php" onSubmit = "return ValidarModificacionUsuario();">
+          <form method = "post" onKeydown="return event.key != 'Enter';" action = "/modificar_usuario" onSubmit = "return ValidarModificacionUsuario();">
             <div class="form-group row">
               <label for="inputPassword" class="col-md-2 col-form-label LblForm">Apellido*: </label>
               <div class="col-md-10">
@@ -155,7 +154,7 @@ $Con->CloseConexion();
               <label for="inputPassword" class="col-md-2 col-form-label LblForm">Permiso: </label>
               <div class="col-md-10">
                 <?php
-                echo $Element->CBTipoUsuariosID($tipo_usuario);?>
+                echo $Element->CBTipoUsuariosID($id_tipo_usuario);?>
               </div>
             </div>
             <div class="form-group row">
@@ -164,7 +163,7 @@ $Con->CloseConexion();
                 <button type = "button" class = "btn btn-danger" onClick = "location.href = 'view_usuarios.php'">Atras</button>
               </div>
             </div>
-            <input type="number" hidden id="account_id" name="account_id" value="<?php echo $AccountID;?>"> 
+            <input type="number" hidden id="account_id" name="account_id" value="<?php echo $account_id;?>"> 
           </form>
           <div class="row">
               <div class="col-10"></div>
