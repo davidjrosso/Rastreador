@@ -1,37 +1,50 @@
 <?php 
-session_start(); 
-require_once "Controladores/Elements.php";
-require_once "Controladores/CtrGeneral.php";
-header("Content-Type: text/html;charset=utf-8");
+/*
+ *
+ * This file is part of Rastreador3.
+ *
+ * Rastreador3 is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * Rastreador3 is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Rastreador3; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
 
-/*     CONTROL DE USUARIOS                    */
-if(!isset($_SESSION["Usuario"])){
+ session_start(); 
+  require_once($_SERVER["DOCUMENT_ROOT"] . "/Controladores/Elements.php");
+  require_once($_SERVER["DOCUMENT_ROOT"] . "/Controladores/CtrGeneral.php");
+  require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Account.php");
+  header("Content-Type: text/html;charset=utf-8");
+
+if(!isset($_SESSION["Usuario"])) {
     header("Location: Error_Session.php");
+    exit();
 }
 
-$Con = new Conexion();
-$Con->OpenConexion();
-$ID_Usuario = $_SESSION["Usuario"];
-$ConsultarTipoUsuario = "select ID_TipoUsuario from accounts where accountid = $ID_Usuario";
-$MensajeErrorConsultarTipoUsuario = "No se pudo consultar el Tipo de Usuario";
-$EjecutarConsultarTipoUsuario = mysqli_query($Con->Conexion,$ConsultarTipoUsuario) or die($MensajeErrorConsultarTipoUsuario);
-$Ret = mysqli_fetch_assoc($EjecutarConsultarTipoUsuario);
-$TipoUsuario = $Ret["ID_TipoUsuario"];
+$id_usuario = $_SESSION["Usuario"];
+$account = new Account(account_id: $id_usuario);
+$tipo_usuario = $account->get_id_tipo_usuario();
+
+$Element = new Elements();
+
 $AccountID = $_REQUEST["account_id"];
-$ConsultarUsuario = "select * from accounts where accountid = $AccountID";
-$MensajeErrorConsultarModificacion = "No se pudo consultar el Tipo de Usuario";
-$EjecutarConsultarUsuario = mysqli_query($Con->Conexion,$ConsultarUsuario) or die($MensajeErrorConsultarModificacion);
-$Registros = mysqli_fetch_assoc($EjecutarConsultarUsuario);
-$lastname = ucfirst($Registros["lastname"]);
-$firstname = ucwords($Registros["firstname"]);
-$initials = strtoupper($Registros["initials"]);
-$username = $Registros["username"];
-$userpass = $Registros["password"];
-$email = $Registros["email"];
-$centro_salud = (isset($Registros["id_centro"])) ? $Registros["id_centro"] : null;
-$ID_Tipo = $Registros["ID_TipoUsuario"];
 
-
+$lastname = ucfirst($account->get_last_name());
+$firstname = ucwords($account->get_first_name());
+$initials = strtoupper($account->get_initials());
+$username = $account->get_user_name();
+$userpass = $account->get_password();
+$email = $account->get_email();
+$id_centro_salud = $account->get_centro_salud();
+$centro_salud = $id_centro_salud ?? null;
 
 $Con->CloseConexion();
 ?>
@@ -44,32 +57,20 @@ $Con->CloseConexion();
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="stylesheet" type="text/css" href="css/Estilos.css">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-  <!--<link href="https://netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css"> -->
   <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-  <!--<script src="https://netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
-  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script> -->
   <link rel="stylesheet" type="text/css" href="css/Estilos.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/css/bootstrap-datepicker3.css"/>
   <link rel="import" href="https://sites.google.com/view/generales2019riotercero/página-principal">
 
   <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
   <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/js/bootstrap-datepicker.min.js"></script>
-  <!--<script type="text/javascript" src = "js/Funciones.js"></script> -->
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
   <script src="js/ValidarUsuario.js"></script>
   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
  
   <script type="text/javascript">
-      var getImport = document.quearySelector ('link [rel = import]'); 
-      var getContent = getImport.import.querySelector('body');
-
-      var ContenidoPagina = document.getElementById("ContenidoPagina");
-
-      ContenidoPagina.appendChild(document.importNode(getContent, true));
-
-
-      function verPassword(){
-        var x = document.getElementById("UserPass");
+      function verPassword() {
+        let x = document.getElementById("UserPass");
         if (x.type === "password") {
           x.type = "text";
         } else {
@@ -82,8 +83,7 @@ $Con->CloseConexion();
 <body>
 <div class = "row margin-right-cero">
 <?php
-  $Element = new Elements();
-  echo $Element->menuDeNavegacion($TipoUsuario, $ID_Usuario, $Element::PAGINA_USUARIO);
+  echo $Element->menuDeNavegacion($tipo_usuario, $ID_Usuario, $Element::PAGINA_USUARIO);
   ?>
   <div class = "col-md-9 inicio-md-2">
     <div class="row">
@@ -155,7 +155,7 @@ $Con->CloseConexion();
               <label for="inputPassword" class="col-md-2 col-form-label LblForm">Permiso: </label>
               <div class="col-md-10">
                 <?php
-                echo $Element->CBTipoUsuariosID($ID_Tipo);?>
+                echo $Element->CBTipoUsuariosID($tipo_usuario);?>
               </div>
             </div>
             <div class="form-group row">
@@ -177,38 +177,18 @@ $Con->CloseConexion();
 </div>
 </div>
 <?php  
-if(isset($_REQUEST['Mensaje'])){
-  $Mensaje = $_REQUEST['Mensaje'];
-  echo "<script type='text/javascript'>
-  swal('".$Mensaje."','','success');
-</script>";
-}
-if(isset($_REQUEST['MensajeError'])){
-  $MensajeError = $_REQUEST['MensajeError'];
-  echo "<script type='text/javascript'>
-  swal('".$MensajeError."','','warning');
-</script>";
-}
-?>
-<?php
-/*
- *
- * This file is part of Rastreador3.
- *
- * Rastreador3 is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * Rastreador3 is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Rastreador3; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
- */
+  if(isset($_REQUEST['Mensaje'])){
+    $Mensaje = $_REQUEST['Mensaje'];
+    echo "<script type='text/javascript'>
+    swal('" . $Mensaje . "','','success');
+  </script>";
+  }
+  if(isset($_REQUEST['MensajeError'])){
+    $MensajeError = $_REQUEST['MensajeError'];
+    echo "<script type='text/javascript'>
+    swal('" . $MensajeError . "','','warning');
+  </script>";
+  }
 ?>
 </body>
 </html>
