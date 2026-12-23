@@ -5,7 +5,6 @@ require_once "Controladores/CtrGeneral.php";
 require_once "Modelo/Account.php";
 header("Content-Type: text/html;charset=utf-8");
 
-/*     CONTROL DE USUARIOS                    */
 if (!isset($_SESSION["Usuario"])) {
   header("Location: Error_Session.php");
   exit();
@@ -14,6 +13,9 @@ if (!isset($_SESSION["Usuario"])) {
 $id_usuario = $_SESSION["Usuario"];
 $usuario = new Account(account_id: $id_usuario);
 $tipo_usuario = $usuario->get_id_tipo_usuario();
+
+$Element = new Elements();
+$dt_general = new CtrGeneral();
 
 ?>
 <!DOCTYPE html>
@@ -357,13 +359,11 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
 <body>
   <div class="row">
     <?php
-    $Element = new Elements();
     echo $Element->menuDeNavegacion(
       TipoUsuario: $tipo_usuario,
       ID_Usuario: $id_usuario,
       pagina: $Element::PAGINA_AUDITORIA_SOLICITUD
     );
-    $dt_general = new CtrGeneral();
     ?>
     <div class="col-md-9">
       <div class="row">
