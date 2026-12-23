@@ -8,6 +8,7 @@ header("Content-Type: text/html;charset=utf-8");
 /*     CONTROL DE USUARIOS                    */
 if (!isset($_SESSION["Usuario"])) {
   header("Location: Error_Session.php");
+  exit();
 }
 
 $id_usuario = $_SESSION["Usuario"];
@@ -26,10 +27,7 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
   <link rel="stylesheet" type="text/css" href="css/Estilos.css">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
     integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-  <!--<link href="https://netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css"> -->
   <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-  <!--<script src="https://netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
-  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script> -->
   <link rel="stylesheet" type="text/css" href="css/Estilos.css">
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/css/bootstrap-datepicker3.css" />
@@ -37,7 +35,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
   <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
   <script type="text/javascript"
     src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/js/bootstrap-datepicker.min.js"></script>
-  <!--<script type="text/javascript" src = "js/Funciones.js"></script> -->
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
     integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
     crossorigin="anonymous"></script>
@@ -89,8 +86,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
               case 'BARRIOS': window.location.href = 'Controladores/unificarbarrios.php?ID_Barrio_1=' + xID_Registro_1 + '&ID_Barrio_2=' + xID_Registro_2 + '&ID_Solicitud=' + xID_Solicitud; break;
               default: swal("Algo salio mal consulte con el equipo de desarrollo", "", "warning"); break;
             }
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -121,8 +116,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/ModificarMotivo.php?ID=' + xID + '&Fecha=' + xFecha + '&Motivo=' + xMotivo + '&Codigo=' + xCodigo + '&Num_Motivo=' + xNum_Motivo + '&ID_Motivo=' + xID_Motivo;
-            //alert('SI');
-          } else {
           } 
         });
     }
@@ -139,7 +132,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/InsertCategoria.php?ID=' + xID + '&Fecha=' + xFecha + '&Codigo=' + xCodigo + '&Categoria=' + xCategoria + '&ID_Forma=' + xID_Forma + '&ID_Categoria=' + xID + '&Color=' + ColorBase;
-          } else {
           }
         });
     }
@@ -157,7 +149,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/ModificarCategoria.php?ID=' + xID + '&Fecha=' + xFecha + '&Codigo=' + xCodigo + '&Categoria=' + xCategoria + '&ID_Forma=' + xID_Forma + '&ID_Categoria=' + xID_Categoria + '&CodigoColor=' + NuevoColorBase;
-          } else {
           }
         });
     }
@@ -173,7 +164,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeleteMotivo.php?ID=' + xID_Motivo;
-          } else {
           }
         });
     }
@@ -189,7 +179,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeleteCategoria.php?ID=' + xID_Categoria;
-            //alert('SI');
           } else {
             console.log("por aca");
             console.log(willDelete);
@@ -208,7 +197,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeleteNotificacion.php?ID=' + xID_Notificacion;
-          } else {
           }
         });
     }
@@ -224,8 +212,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticion.php?ID=' + xID_Peticion;
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -241,8 +227,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticionModificacionMotivo.php?ID=' + xID;
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -287,8 +271,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticionModificacionCategoria.php?ID=' + xID;
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -304,8 +286,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticionEliminacion.php?ID=' + xID;
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -321,7 +301,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticionEliminacionCategoria.php?ID=' + xID;
-          } else {
           }
         });
     }
@@ -337,8 +316,6 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
         .then((willDelete) => {
           if (willDelete) {
             window.location.href = 'Controladores/DeletePeticionModificarUsuario.php?ID=' + xID;
-            //alert('SI');
-          } else {
           }
         });
     }
@@ -353,8 +330,7 @@ $tipo_usuario = $usuario->get_id_tipo_usuario();
       })
         .then((willDelete) => {
           if (willDelete) {
-            window.location.href = 'Controladores/ModificarUsuario.php?id_solcitud=' + xID;
-          } else {
+            window.location.href = '/modificar_usuario?id_solcitud=' + xID;
           }
         });
     }

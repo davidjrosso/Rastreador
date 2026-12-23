@@ -1,38 +1,53 @@
 <?php 
+/*
+ *
+ * This file is part of Rastreador3.
+ *
+ * Rastreador3 is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * Rastreador3 is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Rastreador3; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
 session_start(); 
-require_once "Controladores/Elements.php";
-require_once "Controladores/CtrGeneral.php";
+require_once($_SERVER["DOCUMENT_ROOT"] . "/Controladores/Elements.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/Controladores/CtrGeneral.php");
+require_once($_SERVER["DOCUMENT_ROOT"] . "/Modelo/Account.php");
+require_once $_SERVER['DOCUMENT_ROOT'] . '/Modelo/Solicitud_Usuario.php';
+
 header("Content-Type: text/html;charset=utf-8");
 
-/*     CONTROL DE USUARIOS                    */
 if(!isset($_SESSION["Usuario"])){
     header("Location: Error_Session.php");
+    exit();
 }
 
-$Con = new Conexion();
-$Con->OpenConexion();
-$ID_Usuario = $_SESSION["Usuario"];
-$ConsultarTipoUsuario = "select ID_TipoUsuario, accountid from accounts where accountid = $ID_Usuario";
-$MensajeErrorConsultarTipoUsuario = "No se pudo consultar el Tipo de Usuario";
-$EjecutarConsultarTipoUsuario = mysqli_query($Con->Conexion,$ConsultarTipoUsuario) or die($MensajeErrorConsultarTipoUsuario);
-$Ret = mysqli_fetch_assoc($EjecutarConsultarTipoUsuario);
-$TipoUsuario = $Ret["ID_TipoUsuario"];
-$AccountID = $_REQUEST["account_id"];
-$ConsultarUsuario = "select * from accounts where accountid = $AccountID";
-$MensajeErrorConsultarModificacion = "No se pudo consultar el Tipo de Usuario";
-$EjecutarConsultarUsuario = mysqli_query($Con->Conexion,$ConsultarUsuario) or die($MensajeErrorConsultarModificacion);
-$Registros = mysqli_fetch_assoc($EjecutarConsultarUsuario);
-$lastname = ucfirst($Registros["lastname"]);
-$firstname = ucwords($Registros["firstname"]);
-$initials = strtoupper($Registros["initials"]);
-$username = $Registros["username"];
-$userpass = $Registros["password"];
-$email = $Registros["email"];
-$ID_Tipo = $Registros["ID_TipoUsuario"];
+$id_usuario = $_SESSION["Usuario"];
 
+$account = new Account(account_id: $id_usuario);
+$id_tipo_usuario = $account->get_id_tipo_usuario();
 
+$account_id = $_REQUEST["account_id"];
+$account_user =  new Account(account_id: $account_id);
 
-$Con->CloseConexion();
+$lastname = ucfirst($account_user->get_last_name());
+$firstname = ucwords($account_user->get_first_name());
+$initials = strtoupper($account_user->get_initials());
+$username = $account_user->get_user_name();
+$userpass = $account_user->get_password();
+$email = $account_user->get_email();
+
+$Element = new Elements();
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -55,16 +70,8 @@ $Con->CloseConexion();
   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
  
   <script type="text/javascript">
-      var getImport = document.quearySelector ('link [rel = import]'); 
-      var getContent = getImport.import.querySelector('body');
-
-      var ContenidoPagina = document.getElementById("ContenidoPagina");
-
-      ContenidoPagina.appendChild(document.importNode(getContent, true));
-
-
       function verPassword(){
-        var x = document.getElementById("user-pass");
+        let x = document.getElementById("user-pass");
         if (x.type === "password") {
           x.type = "text";
         } else {
@@ -77,8 +84,7 @@ $Con->CloseConexion();
 <body>
 <div class = "row margin-right-cero">
 <?php
-  $Element = new Elements();
-  echo $Element->menuDeNavegacion($TipoUsuario, $ID_Usuario, $Element::PAGINA_USUARIO);
+  echo $Element->menuDeNavegacion($id_tipo_usuario, $id_usuario, $Element::PAGINA_USUARIO);
   ?>
   <div class = "col-md-9 inicio-md-2">
     <div class="row">
@@ -92,7 +98,7 @@ $Con->CloseConexion();
      <div class = "row">
       <div class = "col-10">
           <!-- Carga -->
-          <form method = "post" onKeydown="return event.key != 'Enter';" action = "Controladores/ModificarUsuario.php" onSubmit = "return ValidarModificacionUsuario();">
+          <form method = "post" onKeydown="return event.key != 'Enter';" action = "/modificar_usuario" onSubmit = "return ValidarModificacionUsuario();">
             <div class="form-group row">
               <label for="Apellido" class="col-md-2 col-form-label LblForm">Apellido*: </label>
               <div class="col-md-10">
@@ -138,7 +144,7 @@ $Con->CloseConexion();
                 <button type = "button" class = "btn btn-danger" onClick = "location.href = 'view_inicio.php'">Atras</button>
               </div>
             </div>
-            <input type="number" hidden id="account_id" name="account_id" value="<?php echo $AccountID;?>"> 
+            <input type="number" hidden id="account_id" name="account_id" value="<?php echo $account_id;?>"> 
           </form>
           <div class="row">
               <div class="col-10"></div>
@@ -163,26 +169,6 @@ if(isset($_REQUEST['MensajeError'])){
   swal('".$MensajeError."','','warning');
 </script>";
 }
-?>
-<?php
-/*
- *
- * This file is part of Rastreador3.
- *
- * Rastreador3 is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * Rastreador3 is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Rastreador3; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
- */
 ?>
 </body>
 </html>

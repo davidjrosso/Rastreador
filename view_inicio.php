@@ -412,7 +412,7 @@ $Con->CloseConexion();
               })
               .then((willDelete) => {
                 if (willDelete) {
-                  window.location.href = 'Controladores/ModificarUsuario.php?id_solcitud=' + xID_Solcitud;
+                  window.location.href = '/modificar_usuario?id_solcitud=' + xID_Solcitud;
                 }
               });
         }
