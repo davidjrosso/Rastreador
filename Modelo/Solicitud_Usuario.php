@@ -80,7 +80,8 @@ class Solicitud_Usuario{
                                                                 " . $this->get_estado() . "
                                                             )";
         $MensajeError = "No se pudo enviar la solicitud";
-        mysqli_query($Con->Conexion,$Insert_Solicitud) or die($MensajeError);
+        mysqli_query($Con->Conexion, $Insert_Solicitud) or die($MensajeError);
+        $this->id_solicitud = mysqli_insert_id($Con->Conexion);
         $Con->CloseConexion(); 
     }
 
