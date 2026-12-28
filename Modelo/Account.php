@@ -199,6 +199,11 @@ class Account implements JsonSerializable
 		$this->password = md5($password);
 	}
 
+	public function set_password_sin_coding_md5($password)
+	{
+		$this->password = $password;
+	}
+
 	public function set_tries($tries)
 	{
 		$this->tries = $tries;

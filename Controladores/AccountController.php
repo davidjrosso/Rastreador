@@ -220,7 +220,7 @@ class AccountController
                 $user = new Account(
                     account_id: $account_id
                 );
-                if ($password) $user->set_password($password);
+                if ($password) $user->set_password_sin_coding_md5($password);
                 $user->update();
                 $solicitud->delete();
                 $Mensaje = "El Usuario fue modificado Correctamente";
