@@ -154,79 +154,87 @@ class AccountController
         $email = (isset($_REQUEST["email"])) ? $_REQUEST["email"] : null;
         $centro_salud = (isset($_REQUEST["ID_CentroSalud"])) ? $_REQUEST["ID_CentroSalud"] : null;
         $ID_TipoUsuario = (isset($_REQUEST["ID_TipoUsuario"])) ? $_REQUEST["ID_TipoUsuario"] : null;
+
+        try {
+            $existe = Account::exist_account($account_id);
+            if (!$existe) {
+                $MensajeError = "No existe la cuenta indicada.";
+                throw new Exception($MensajeError, 0);	
+            }
+
+            $userpass = (!empty($_REQUEST["userpass"])) ? $_REQUEST["userpass"] : null;
+
+            $user = new Account(
+                                account_id: $account_id,
+                                last_name: $lastname,
+                                first_name: $firstname,
+                                initials: $initials,
+                                user_name: $username,
+                                email: $email,
+                                centro_salud: $centro_salud,
+                                id_tipo_usuario: $ID_TipoUsuario
+            );
+
+            if ($ID_Usuario == $account_id) {
+                if (!$this->chequeo_password($userpass)) {
+                    $mensaje = "La contraseña debe contener 8 caracteres, alfabeticos y numericos";
+                    header("Location: ../view_modusuario.php?account_id={$account_id}&MensajeError="  . $mensaje);
+                    exit();
+                }
+                $user->set_password($userpass);
+            }
+
+            if (!$user->is_username_disponible($username)) {
+                $Mensaje = "Ya existe un usuario con ese Nombre";
+                header("Location: ../view_modusuario.php?account_id={$account_id}&MensajeError=" . $Mensaje);
+            } else {
+                $user->update_sin_password();
+                if ($userpass && $ID_Usuario != $account_id) {
+                    $solicitud = new Solicitud_Usuario(
+                        usuario: $account_id,
+                        descripcion: "Modificacion de contraseña ",
+                        password: md5($userpass),
+                        estado: 1,
+                        tipo: 1
+                    );
+                    $solicitud->save();
+                    $Mensaje = "La peticion de modificacion de contaseña fue enviada la administrador";
+                } elseif ($userpass && $ID_Usuario == $account_id) {
+                    $user->update_con_password();
+                    $Mensaje = "El Usuario fue modificado Correctamente";
+                } else {
+                    $Mensaje = "El Usuario fue modificado Correctamente";
+
+                }
+                header("Location: ../view_modusuario.php?account_id={$account_id}&Mensaje=" . $Mensaje);
+            }
+        } catch (Exception $e) {
+            echo "Error: " . $e->getMessage();
+        }
+        exit();
+    }
+
+    public function mod_password_control()
+    {
+        $ID_Usuario = $_SESSION["Usuario"];
+        $account_id = (isset($_REQUEST["account_id"])) ? ucfirst($_REQUEST["account_id"]) : null;
         $id_solicitud = (isset($_REQUEST["id_solcitud"])) ? $_REQUEST["id_solcitud"] : null;
 
         try {
-            if (!$id_solicitud) {
+            $solicitud = new Solicitud_Usuario(
+                id_solicitud: $id_solicitud
+            );
+            $password = $solicitud->get_password();
+            $account_id = $solicitud->get_usuario();
+            $user = new Account(
+                account_id: $account_id
+            );
+            if ($password) $user->set_password_sin_coding_md5($password);
+            $user->update();
+            $solicitud->delete();
+            $Mensaje = "El Usuario fue modificado Correctamente";
+            header("Location: ../view_solicitud.php?Mensaje=" . $Mensaje);
 
-                $existe = Account::exist_account($account_id);
-                if (!$existe) {
-                    $MensajeError = "No existe la cuenta indicada.";
-                    throw new Exception($MensajeError, 0);	
-                }
-
-                $userpass = (!empty($_REQUEST["userpass"])) ? $_REQUEST["userpass"] : null;
-
-                $user = new Account(
-                                    account_id: $account_id,
-                                    last_name: $lastname,
-                                    first_name: $firstname,
-                                    initials: $initials,
-                                    user_name: $username,
-                                    email: $email,
-                                    centro_salud: $centro_salud,
-                                    id_tipo_usuario: $ID_TipoUsuario
-                );
-
-                if ($ID_Usuario == $account_id) {
-                    if (!$this->chequeo_password($userpass)) {
-                        $mensaje = "La contraseña debe contener 8 caracteres, alfabeticos y numericos";
-                        header("Location: ../view_modusuario.php?account_id={$account_id}&MensajeError="  . $mensaje);
-                        exit();
-                    }
-                    $user->set_password($userpass);
-                }
-
-                if (!$user->is_username_disponible($username)) {
-                    $Mensaje = "Ya existe un usuario con ese Nombre";
-                    header("Location: ../view_modusuario.php?account_id={$account_id}&MensajeError=" . $Mensaje);
-                } else {
-                    $user->update_sin_password();
-                    if ($userpass && $ID_Usuario != $account_id) {
-                        $solicitud = new Solicitud_Usuario(
-                            usuario: $account_id,
-                            descripcion: "Modificacion de contraseña ",
-                            password: md5($userpass),
-                            estado: 1,
-                            tipo: 1
-                        );
-                        $solicitud->save();
-                        $Mensaje = "La peticion de modificacion de contaseña fue enviada la administrador";
-                    } elseif ($userpass && $ID_Usuario == $account_id) {
-                        $user->update_con_password();
-                        $Mensaje = "El Usuario fue modificado Correctamente";
-                    } else {
-                        $Mensaje = "El Usuario fue modificado Correctamente";
-
-                    }
-                    header("Location: ../view_modusuario.php?account_id={$account_id}&Mensaje=" . $Mensaje);
-                }
-            } else {
-                $solicitud = new Solicitud_Usuario(
-                    id_solicitud: $id_solicitud
-                );
-                $password = $solicitud->get_password();
-                $account_id = $solicitud->get_usuario();
-                $user = new Account(
-                    account_id: $account_id
-                );
-                if ($password) $user->set_password_sin_coding_md5($password);
-                $user->update();
-                $solicitud->delete();
-                $Mensaje = "El Usuario fue modificado Correctamente";
-                header("Location: ../view_solicitud.php?Mensaje=" . $Mensaje);
-
-            }
         } catch (Exception $e) {
             echo "Error: " . $e->getMessage();
         }
