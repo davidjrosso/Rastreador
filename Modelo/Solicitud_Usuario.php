@@ -48,6 +48,7 @@ class Solicitud_Usuario{
                 $tipo = $ret["tipo"];
                 $usuario = $ret["usuario"];
                 $estado = $ret["estado"];
+                $password = $ret["password"];
 
                 $this->id_solicitud = $id_solicitud;
                 $this->fecha = $fecha;
@@ -55,6 +56,7 @@ class Solicitud_Usuario{
                 $this->tipo = $tipo;
                 $this->usuario = $usuario;
                 $this->estado = $estado;
+                $this->password = $password;
             }
             $con->CloseConexion();
         }
