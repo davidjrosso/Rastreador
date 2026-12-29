@@ -282,14 +282,13 @@ class AccountController
         }
     }
 
-
     private function chequeo_password($userpass)
     {
         $has8characters = (mb_strlen($userpass) >= 8);
         $hasAlpha = preg_match('~[a-zA-Z]+~', $userpass);
         $hasNum = preg_match('~[0-9]+~', $userpass);
         $hasNonAlphaNum = preg_match('~[\!\@#$%\?&\*\(\)_\-\+=]+~', $userpass);
-        $check = $has8characters && $hasAlpha && $hasNum && !$hasNonAlphaNum;
+        $check = $has8characters && $hasAlpha && $hasNum && $hasNonAlphaNum;
         return $check;
     }
 }
