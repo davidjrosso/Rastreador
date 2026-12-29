@@ -43,7 +43,8 @@ class Account implements JsonSerializable
 		$tries = null,
 		$user_name = null
 	){
-		$fecha_actual = DateTime::createFromFormat(format: 'Y-m-d', datetime: date('Y-m-d'));
+		$time = date('Y-m-d', strtotime('+1 year'));
+		$fecha_actual = DateTime::createFromFormat(format: 'Y-m-d', datetime: $time);
 		if (!$account_id) {
 			$this->email = $email;
 			$this->expired = $expired;
