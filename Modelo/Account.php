@@ -384,6 +384,7 @@ class Account implements JsonSerializable
 		$control_expiracion = 1;
 		if(!empty($this->expired_date)){
 			$fecha_actual = DateTime::createFromFormat(format: 'Y-m-d', datetime: date('Y-m-d'));
+			$fecha_actual->sub(new DateInterval('P2D'));
 			$diferencia = $fecha_actual->diff($this->expired_date);
 			$invert = $diferencia->invert;
 			$control_expiracion = ($invert == 0);
