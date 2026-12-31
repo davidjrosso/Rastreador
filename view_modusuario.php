@@ -45,6 +45,7 @@ $userpass = $account_mod->get_password();
 $email = $account_mod->get_email();
 $id_centro_salud = $account_mod->get_centro_salud();
 $centro_salud = $id_centro_salud ?? null;
+$id_tipo_usuario_mod = $account_mod->get_id_tipo_usuario();
 
 ?>
 <!DOCTYPE html>
@@ -154,7 +155,7 @@ $centro_salud = $id_centro_salud ?? null;
               <label for="inputPassword" class="col-md-2 col-form-label LblForm">Permiso: </label>
               <div class="col-md-10">
                 <?php
-                echo $Element->CBTipoUsuariosID($id_tipo_usuario);?>
+                echo $Element->CBTipoUsuariosID($id_tipo_usuario_mod);?>
               </div>
             </div>
             <div class="form-group row">
